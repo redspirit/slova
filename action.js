@@ -1,7 +1,7 @@
-const yaml = require('yaml');
 const { readFileSync } = require('fs');
 const core = require('@actions/core');
 const build = require('./lib/build');
+const parseYaml = require('./lib/parseYaml');
 
 const contextFileName = core.getInput('context');
 const destinationDir = core.getInput('path');
@@ -11,7 +11,7 @@ core.setOutput('html_path', destinationDir);
 
 let context = {};
 if (contextFileName) {
-    context = yaml.parse(readFileSync(contextFileName).toString());
+    context = parseYaml(readFileSync(contextFileName, 'utf8'), contextFileName);
 }
 
 if (!destinationDir) {
